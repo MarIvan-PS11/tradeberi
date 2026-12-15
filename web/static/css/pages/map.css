@@ -1,0 +1,20 @@
+/* Подзаголовок */
+.map-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Карточка с картой */
+.map-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+}
+
+.map-card iframe {
+    border-radius: 8px;
+    border: none;
+    display: block;
+}

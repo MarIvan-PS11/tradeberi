@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Избранное — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/ad-card.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/carousel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/lightbox.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/favorites.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Моё избранное</h1>
+<div class="ads-grid">
+    {% for fav in favorites %}
+        <div class="ad-card favorite-card">
+            <a href="{{ url_for('ads.ad_detail', ad_id=fav.advertisement.id_advertisement) }}" class="ad-link">
+                {% set photos_list = fav.advertisement.photos.all() %}
+                {% if photos_list %}
+                    <div class="ad-image-wrapper">
+                        {# Мини-карусель #}
+                        <div class="mini-carousel">
+                            {% if photos_list|length > 1 %}
+                                <button class="mini-arrow mini-prev" onclick="event.preventDefault(); changeMiniPhoto(this, -1)">‹</button>
+                            {% endif %}
+                            <div class="mini-carousel-image">
+                                <img src="{{ url_for('static', filename='uploads/' + photos_list[0].photo_path.split('/')[-1]) }}"
+                                     alt="{{ fav.advertisement.title }}" class="ad-image" data-index="0"
+                                     onclick="event.preventDefault(); openLightbox(this)">
+                            </div>
+                            {% if photos_list|length > 1 %}
+                                <button class="mini-arrow mini-next" onclick="event.preventDefault(); changeMiniPhoto(this, 1)">›</button>
+                            {% endif %}
+                        </div>
+                        {% if photos_list|length > 1 %}
+                            <div class="photo-counter">{{ photos_list|length }} фото</div>
+                        {% endif %}
+                        {# Все URL фото для карусели #}
+                        <div class="photo-urls">
+                            {% for photo in photos_list %}
+                                <span data-url="{{ url_for('static', filename='uploads/' + photo.photo_path.split('/')[-1]) }}"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="ad-info">
+                    <h3>{{ fav.advertisement.title }}</h3>
+                    <p class="price">{{ "%.2f"|format(fav.advertisement.price) }} ₽</p>
+                    <p class="seller">Продавец: {{ fav.advertisement.seller.username }}</p>
+                    <p class="category">Категория: {{ fav.advertisement.category.category_name }}</p>
+                    <p class="category favorite-date">Добавлено: {{ fav.added_date.strftime('%d.%m.%Y') }}</p>
+                </div>
+            </a>
+            <a href="{{ url_for('favorites.toggle_favorite', ad_id=fav.advertisement.id_advertisement) }}"
+               class="btn-remove-favorite" title="Удалить из избранного">&times;</a>
+        </div>
+    {% else %}
+        <p class="empty-results">Список избранного пуст.</p>
+    {% endfor %}
+</div>
+
+{% include 'components/lightbox.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/carousel.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lightbox.js') }}"></script>
+{% endblock %}

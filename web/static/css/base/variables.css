@@ -1,0 +1,33 @@
+/* Светлая тема */
+:root {
+    --primary-color: #8B2332;
+    --primary-hover: #6B1A26;
+    --primary-light: #F5E6E8;
+    --secondary-color: #C9A961;
+    --bg-color: #FAFAFA;
+    --card-bg: #FFFFFF;
+    --text-color: #2C2C2C;
+    --text-secondary: #6B6B6B;
+    --border-color: #E8E8E8;
+    --success-color: #2E7D32;
+    --error-color: #C62828;
+    --info-bg: #E8F4FD;
+    --info-border: #B3D9F2;
+}
+
+/* Тёмная тема */
+.dark-theme {
+    --primary-color: #B84A5A;
+    --primary-hover: #D46A7A;
+    --primary-light: #2A1F22;
+    --secondary-color: #D4B87A;
+    --bg-color: #1A1A1A;
+    --card-bg: #252525;
+    --text-color: #F0F0F0;
+    --text-secondary: #A0A0A0;
+    --border-color: #3A3A3A;
+    --success-color: #4CAF50;
+    --error-color: #EF5350;
+    --info-bg: #1E2A38;
+    --info-border: #2C4A6B;
+}

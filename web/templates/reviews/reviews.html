@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Отзывы — {{ ad.title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/forms.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/reviews.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('ads.ad_detail', ad_id=ad.id_advertisement) }}" class="back-link">
+    К объявлению "{{ ad.title }}"
+</a>
+<h1>Отзывы об объявлении</h1>
+
+{# Форма отзыва #}
+{% if current_user %}
+    {% if current_user.id_user != ad.seller.id_user %}
+        <div class="form-card review-form">
+            <h3>Оставить отзыв</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Оценка (целое число от 1 до 5):</label>
+                    <input type="number" name="score" min="1" max="5" step="1" required placeholder="Введите число от 1 до 5">
+                    <p class="form-hint">1 — плохо, 5 — отлично</p>
+                </div>
+                <div class="form-group">
+                    <label>Текст отзыва:</label>
+                    <textarea name="review_text" required placeholder="Напишите ваш отзыв..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Отправить отзыв</button>
+            </form>
+        </div>
+    {% else %}
+        <div class="alert alert-error">Вы не можете оставить отзыв на своё объявление.</div>
+    {% endif %}
+{% else %}
+    <div class="alert alert-error">Войдите, чтобы оставить отзыв.</div>
+{% endif %}
+
+{# Список отзывов #}
+<div class="reviews-list">
+    {% for r in reviews_list %}
+        <div class="review-card">
+            <div class="review-header">
+                <strong>{{ r.author.username }}</strong>
+                <span class="review-score">Оценка: {{ r.score }}/5</span>
+            </div>
+            <p class="review-text">{{ r.review_text or 'Без текста' }}</p>
+            <span class="review-date">{{ r.created_date.strftime('%d.%m.%Y %H:%M') }}</span>
+        </div>
+    {% else %}
+        <p class="empty-results">Отзывов пока нет. Будьте первым!</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+/* Карточка отчёта */
+.report-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.report-title {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* Таблица */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.report-table th {
+    background: var(--bg-color);
+    padding: 15px;
+    font-weight: bold;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.report-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.report-table tr:hover { background: var(--primary-light); }
+
+.price-cell {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.empty-cell {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 20px;
+}
+
+/* Примечание */
+.report-note {
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-style: italic;
+}

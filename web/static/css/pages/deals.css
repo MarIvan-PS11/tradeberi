@@ -1,0 +1,119 @@
+/* Список сделок */
+.deals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.deal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+    transition: box-shadow 0.2s;
+}
+
+.deal-card:hover { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); }
+
+/* Информация */
+.deal-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.deal-info h3 {
+    margin: 0 0 8px 0;
+    color: var(--primary-color);
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.deal-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-color);
+    margin: 5px 0;
+}
+
+.deal-seller, .deal-date, .deal-payment {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 2px 0;
+}
+
+/* Статусы (латинские классы из DEAL_STATUS_CLASSES) */
+.deal-status {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 130px;
+    text-align: center;
+    align-self: center;
+}
+
+.status-created { background: #FFF3CD; color: #856404; border: 1px solid #FFEAA7; }
+.status-transit { background: #CCE5FF; color: #004085; border: 1px solid #B8DAFF; }
+.status-delivered { background: #D4EDDA; color: #155724; border: 1px solid #C3E6CB; }
+.status-cancelled { background: #F8D7DA; color: #721C24; border: 1px solid #F5C6CB; }
+
+/* Действия */
+.deal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.deal-actions form {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Единый стиль кнопок и ссылок */
+.btn-deal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 9px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    white-space: nowrap;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.btn-deal:hover { opacity: 0.85; }
+.btn-deal:active { transform: scale(0.98); }
+
+.btn-confirm { background: var(--success-color); color: white; }
+.btn-progress { background: #007BFF; color: white; }
+.btn-cancel { background: var(--error-color); color: white; }
+.btn-chat { background: var(--primary-color); color: white; }
+
+/* Архив */
+.deals-archive .deal-card {
+    opacity: 0.75;
+    background: var(--bg-color);
+}
+
+.deals-archive .deal-card:hover { opacity: 1; }
+
+/* Отступ между разделами */
+.deals-heading { margin-top: 40px; }

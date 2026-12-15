@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Главная — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/ad-card.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/carousel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/lightbox.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/ads-list.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Свежие объявления</h1>
+
+{# Поиск и фильтры #}
+<form method="GET" action="{{ url_for('main.index') }}" class="search-form">
+    <div class="search-input-wrapper">
+        <input type="text" id="search-input" name="search" placeholder="Поиск..." value="{{ search_term }}">
+        <div id="suggestions"></div>
+    </div>
+
+    {# Диапазон цены #}
+    <div class="price-range">
+        <input type="number" name="price_from" min="0" step="0.01"
+               placeholder="Цена от" value="{{ price_from }}">
+        <span class="price-dash">—</span>
+        <input type="number" name="price_to" min="0" step="0.01"
+               placeholder="до" value="{{ price_to }}">
+    </div>
+
+    <select name="category" onchange="this.form.submit()">
+        <option value="">Все категории</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id_category }}" {% if request.args.get('category') == cat.id_category|string %}selected{% endif %}>
+                {{ cat.category_name }}
+            </option>
+        {% endfor %}
+    </select>
+    <select name="sort" onchange="this.form.submit()">
+        <option value="date_desc" {% if request.args.get('sort') == 'date_desc' %}selected{% endif %}>Сначала новые</option>
+        <option value="price_asc" {% if request.args.get('sort') == 'price_asc' %}selected{% endif %}>Дешевле</option>
+        <option value="price_desc" {% if request.args.get('sort') == 'price_desc' %}selected{% endif %}>Дороже</option>
+        <option value="title_asc" {% if request.args.get('sort') == 'title_asc' %}selected{% endif %}>По названию</option>
+    </select>
+    <button type="submit">Найти</button>
+</form>
+
+{# Список объявлений #}
+<div class="ads-grid">
+    {% for ad in ads %}
+        <a href="{{ url_for('ads.ad_detail', ad_id=ad.id_advertisement) }}" class="ad-link">
+            <div class="ad-card">
+                {% set photos_list = ad.photos.all() %}
+                {% if photos_list %}
+                    <div class="ad-image-wrapper">
+                        {# Мини-карусель #}
+                        <div class="mini-carousel">
+                            {% if photos_list|length > 1 %}
+                                <button class="mini-arrow mini-prev" onclick="event.preventDefault(); changeMiniPhoto(this, -1)">‹</button>
+                            {% endif %}
+                            <div class="mini-carousel-image">
+                                <img src="{{ url_for('static', filename='uploads/' + photos_list[0].photo_path.split('/')[-1]) }}"
+                                     alt="{{ ad.title }}" class="ad-image" data-index="0"
+                                     onclick="event.preventDefault(); openLightbox(this)">
+                            </div>
+                            {% if photos_list|length > 1 %}
+                                <button class="mini-arrow mini-next" onclick="event.preventDefault(); changeMiniPhoto(this, 1)">›</button>
+                            {% endif %}
+                        </div>
+                        {% if photos_list|length > 1 %}
+                            <div class="photo-counter">{{ photos_list|length }} фото</div>
+                        {% endif %}
+                        {# Все URL фото для мини-карусели #}
+                        <div class="photo-urls">
+                            {% for photo in photos_list %}
+                                <span data-url="{{ url_for('static', filename='uploads/' + photo.photo_path.split('/')[-1]) }}"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="ad-info">
+                    <h3>{{ ad.title }}</h3>
+                    <p class="price">{{ "%.2f"|format(ad.price) }} ₽</p>
+                    <p class="seller">Продавец: {{ ad.seller.username }}</p>
+                    <p class="category">Категория: {{ ad.category.category_name }}</p>
+                </div>
+            </div>
+        </a>
+    {% else %}
+        <p class="empty-results">Ничего не найдено. Попробуйте изменить параметры поиска.</p>
+    {% endfor %}
+</div>
+
+{% include 'components/lightbox.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+<script src="{{ url_for('static', filename='js/carousel.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lightbox.js') }}"></script>
+{% endblock %}

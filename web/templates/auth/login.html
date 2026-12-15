@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Вход — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/forms.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h2>Вход в ТрейдБери</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Имя пользователя:</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Пароль:</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-submit">Войти</button>
+    </form>
+    <p class="auth-switch">
+        Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрироваться</a>
+    </p>
+    <div class="auth-hint">
+        <b>Тестовые аккаунты:</b><br>
+        ivan_petrov / password123<br>
+        anna_smirnova / qwerty456
+    </div>
+</div>
+{% endblock %}

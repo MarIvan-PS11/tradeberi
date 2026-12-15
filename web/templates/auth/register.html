@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/forms.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h2>Регистрация в ТрейдБери</h2>
+    <form method="POST">
+        <div class="form-group {% if errors and 'username' in errors %}form-error{% endif %}">
+            <label>Имя пользователя: *</label>
+            <input type="text" name="username" value="{{ username or '' }}" required>
+            {% if errors and 'username' in errors %}
+                <p class="error-message">{{ errors['username'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group {% if errors and 'phone' in errors %}form-error{% endif %}">
+            <label>Телефон: *</label>
+            <input type="tel" name="phone" value="{{ phone or '' }}" required placeholder="+79001234567">
+            {% if errors and 'phone' in errors %}
+                <p class="error-message">{{ errors['phone'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group {% if errors and 'email' in errors %}form-error{% endif %}">
+            <label>Email: *</label>
+            <input type="email" name="email" value="{{ email or '' }}" required placeholder="example@mail.ru">
+            {% if errors and 'email' in errors %}
+                <p class="error-message">{{ errors['email'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group {% if errors and 'password' in errors %}form-error{% endif %}">
+            <label>Пароль: *</label>
+            <input type="password" name="password" required minlength="6">
+            {% if errors and 'password' in errors %}
+                <p class="error-message">{{ errors['password'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group autocomplete {% if errors and 'city' in errors %}form-error{% endif %}">
+            <label>Город (необязательно):</label>
+            <input type="text" id="city-input" name="city" value="{{ city or '' }}" placeholder="Начните вводить город...">
+            <div id="city-suggestions" class="autocomplete-suggestions"></div>
+            {% if errors and 'city' in errors %}
+                <p class="error-message">{{ errors['city'] }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn-submit">Зарегистрироваться</button>
+    </form>
+    <p class="auth-switch">
+        Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войти</a>
+    </p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/city-autocomplete.js') }}"></script>
+{% endblock %}

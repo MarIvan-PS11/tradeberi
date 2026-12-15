@@ -1,0 +1,187 @@
+/* Окно чата */
+.chat-container {
+    max-width: 700px;
+    margin: 20px auto;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+/* Шапка чата */
+.chat-header {
+    padding: 20px;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: white;
+}
+
+.chat-header p {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.btn-delete-chat {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-delete-chat:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* Лента сообщений */
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: var(--bg-color);
+}
+
+.message-row {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-own { align-items: flex-end; }
+.message-other { align-items: flex-start; }
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    word-wrap: break-word;
+    line-height: 1.4;
+    position: relative;
+}
+
+.message-own .message-bubble {
+    background: var(--primary-color);
+    color: white;
+}
+
+.message-other .message-bubble {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+/* Удаление своего сообщения */
+.btn-delete-msg {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--error-color);
+    color: white;
+    border: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-own .message-bubble:hover .btn-delete-msg { display: flex; }
+
+.message-time {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+}
+
+.chat-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 50px;
+    font-style: italic;
+}
+
+/* Форма отправки */
+.chat-form {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    background: var(--card-bg);
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    outline: none;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.chat-form input:focus { border-color: var(--primary-color); }
+
+.chat-form button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.chat-form button:hover { background: var(--primary-hover); }
+
+/* Список чатов */
+.chats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    transition: border-color 0.2s;
+}
+
+.chat-item:hover { border-color: var(--primary-color); }
+
+.chat-item p {
+    margin: 5px 0 0 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.last-msg { font-style: italic; }
+
+.chat-arrow {
+    color: var(--primary-color);
+    font-weight: bold;
+}

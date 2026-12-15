@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Редактировать объявление — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/forms.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('ads.ad_detail', ad_id=ad.id_advertisement) }}" class="back-link">К объявлению</a>
+<h1>Редактировать объявление</h1>
+<form method="POST" class="form-card">
+    <div class="form-group">
+        <label>Заголовок:</label>
+        <input type="text" name="title" value="{{ ad.title }}" required>
+    </div>
+    <div class="form-group">
+        <label>Описание:</label>
+        <textarea name="description" required>{{ ad.description }}</textarea>
+    </div>
+    <div class="form-group">
+        <label>Цена (₽):</label>
+        <input type="number" name="price" step="0.01" min="0" max="99999999.99" value="{{ ad.price }}" required>
+    </div>
+    <div class="form-group">
+        <label>Категория:</label>
+        <select name="category_id" required>
+            {% for cat in categories %}
+                <option value="{{ cat.id_category }}" {% if cat.id_category == ad.id_category %}selected{% endif %}>
+                    {{ cat.category_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn-submit">Сохранить изменения</button>
+</form>
+{% endblock %}

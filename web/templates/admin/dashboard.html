@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Админ-панель — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Панель администратора</h1>
+
+<div class="admin-stats">
+    <div class="stat-card"><span class="stat-num">{{ counts.users }}</span>Пользователей</div>
+    <div class="stat-card"><span class="stat-num">{{ counts.ads }}</span>Объявлений</div>
+    <div class="stat-card"><span class="stat-num">{{ counts.active }}</span>Активных</div>
+    <div class="stat-card"><span class="stat-num">{{ counts.blocked }}</span>Заблокировано</div>
+    <div class="stat-card"><span class="stat-num">{{ counts.reviews }}</span>Отзывов</div>
+    <div class="stat-card"><span class="stat-num">{{ counts.transactions }}</span>Сделок</div>
+</div>
+
+<h2 class="section-title">Таблицы базы данных</h2>
+<div class="admin-links">
+    {% for key, meta in tables.items() %}
+        <a class="btn-admin" href="{{ url_for('admin.table', key=key) }}">{{ meta.title }}</a>
+    {% endfor %}
+</div>
+
+<h2 class="section-title admin-gap">Модерация</h2>
+<div class="admin-links">
+    <a class="btn-admin" href="{{ url_for('admin.chats') }}">Переписки</a>
+    <a class="btn-admin" href="{{ url_for('admin.table', key='ads', status=4) }}">Заблокированные</a>
+</div>
+{% endblock %}

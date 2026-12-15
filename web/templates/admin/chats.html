@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Переписки — Админ{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('admin.dashboard') }}" class="back-link">К панели</a>
+<h1>Модерация переписок</h1>
+
+<div class="admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Объявление</th><th>Участники</th><th>Сообщений</th><th>Последнее</th><th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in dialogs %}
+                <tr>
+                    <td>{{ d.ad.title if d.ad else '—' }}</td>
+                    <td>{{ d.user_a.username }} — {{ d.user_b.username }}</td>
+                    <td>{{ d.count }}</td>
+                    <td>{{ d.last.strftime('%d.%m.%Y %H:%M') }}</td>
+                    <td class="admin-actions">
+                        <a class="btn-admin"
+                           href="{{ url_for('admin.chat_view', ad_id=d.ad_id, user_a=d.user_a.id_user, user_b=d.user_b.id_user) }}">Открыть</a>
+                        <form method="POST"
+                              action="{{ url_for('admin.chat_delete', ad_id=d.ad_id, user_a=d.user_a.id_user, user_b=d.user_b.id_user) }}"
+                              onsubmit="return confirm('Удалить всю переписку?');">
+                            <button type="submit" class="btn-admin btn-danger">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="empty-cell">Переписок нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Новое объявление — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/forms.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Подать объявление</h1>
+<form method="POST" enctype="multipart/form-data" class="form-card">
+    <div class="form-group">
+        <label>Заголовок:</label>
+        <input type="text" name="title" required>
+    </div>
+    <div class="form-group">
+        <label>Описание:</label>
+        <textarea name="description" required placeholder="Опишите товар или услугу. Укажите точный адрес или место встречи, если нужно."></textarea>
+        <p class="form-hint">Совет: укажите точный адрес или место встречи в описании</p>
+    </div>
+    <div class="form-group">
+        <label>Цена (₽):</label>
+        <input type="number" name="price" step="0.01" min="0" max="99999999.99" required>
+    </div>
+    <div class="form-group">
+        <label>Категория:</label>
+        <select name="category_id" required>
+            {% for cat in categories %}
+                <option value="{{ cat.id_category }}">{{ cat.category_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Фотографии (можно несколько):</label>
+        <input type="file" name="photos" multiple accept="image/*">
+        <p class="form-hint">Зажмите Ctrl для выбора нескольких файлов</p>
+    </div>
+    <button type="submit" class="btn-submit">Опубликовать</button>
+</form>
+{% endblock %}

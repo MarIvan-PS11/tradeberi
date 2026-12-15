@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Мои сообщения — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Мои сообщения</h1>
+<div class="chats-list">
+    {% for chat in chats %}
+        <a href="{{ url_for('chat.chat', seller_id=chat.partner.id_user, ad_id=chat.ad.id_advertisement) }}" class="chat-item">
+            <div>
+                <strong>{{ chat.ad.title }}</strong>
+                <p>Собеседник: {{ chat.partner.username }}</p>
+                <p class="last-msg">
+                    Последнее: {{ chat.last_msg.message_text[:60] }}{% if chat.last_msg.message_text|length > 60 %}...{% endif %}
+                </p>
+            </div>
+            <span class="chat-arrow">Открыть</span>
+        </a>
+    {% else %}
+        <p class="empty-results">У вас пока нет сообщений. Начните переписку с продавцом!</p>
+    {% endfor %}
+</div>
+{% endblock %}

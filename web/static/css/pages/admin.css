@@ -1,0 +1,173 @@
+/* Сводка */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.stat-num {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.admin-gap { margin-top: 30px; }
+
+/* Ссылки-кнопки на панели */
+.admin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Единый стиль кнопок */
+.btn-admin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-admin:hover { opacity: 0.85; }
+.btn-danger { background: var(--error-color); }
+.btn-wide { padding: 0 18px; }
+
+/* Фильтр по статусу */
+.admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.chip {
+    padding: 6px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.chip.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* Таблица: компактная, влезает без прокрутки */
+.admin-table-wrap {
+    margin-top: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.admin-table th, .admin-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    color: var(--text-color);
+    vertical-align: middle;
+}
+
+.admin-table th {
+    background: var(--bg-color);
+    font-weight: bold;
+}
+
+/* Действия: узкая колонка одинаковых кнопок */
+.admin-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 150px;
+}
+
+.admin-actions form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin: 0;
+    width: 100%;
+}
+
+.admin-actions .btn-admin { width: 100%; }
+
+.admin-actions select {
+    width: 100%;
+    height: 34px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 13px;
+}
+
+/* Модерация переписки */
+.mod-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.mod-msg {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.mod-msg-body { min-width: 0; }
+
+.mod-msg-head {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.mod-msg-text {
+    color: var(--text-color);
+    word-wrap: break-word;
+}

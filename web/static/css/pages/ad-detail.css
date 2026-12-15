@@ -1,0 +1,298 @@
+/* Обёртка */
+.detail-wrapper {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    border: 1px solid var(--border-color);
+}
+
+.detail-left, .detail-right {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Удаление в правом верхнем углу */
+.delete-form-top {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.btn-delete-top {
+    background: var(--error-color);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-delete-top:hover {
+    background: #a02020;
+    transform: scale(1.1);
+}
+
+/* Карта */
+.map-box {
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100px;
+    border: 1px solid var(--border-color);
+    background: var(--border-color);
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.no-photos-top { margin-top: 0; }
+
+/* Заголовок и цена */
+.ad-title {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+    color: var(--text-color);
+}
+
+.ad-price {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 0 20px 0;
+    color: var(--text-color);
+}
+
+/* Описание */
+.description-box {
+    background: var(--bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.description-box h4 {
+    margin-top: 0;
+    color: var(--text-color);
+}
+
+.description-box p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+.description-content {
+    max-height: 90px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    position: relative;
+}
+
+.description-content.expanded { max-height: 2000px; }
+
+/* Градиент только у обрезанного текста */
+.description-content.truncated:not(.expanded)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(transparent, var(--bg-color));
+    pointer-events: none;
+}
+
+.btn-toggle-description {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-top: 5px;
+    transition: color 0.2s;
+}
+
+.btn-toggle-description:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Продавец */
+.seller-info {
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: var(--text-color);
+}
+
+.seller-info p { margin-bottom: 5px; }
+
+/* Подсказка про адрес */
+.address-hint {
+    background: var(--info-bg);
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.address-hint i {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Доставка */
+.delivery-box {
+    background: var(--info-bg);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.delivery-box h4 {
+    margin: 0 0 10px 0;
+    color: var(--text-color);
+}
+
+.delivery-box p {
+    margin: 5px 0;
+    color: var(--text-color);
+}
+
+.delivery-divider {
+    border: 0;
+    border-top: 1px solid var(--info-border);
+    margin: 10px 0;
+}
+
+.delivery-total {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 !important;
+}
+
+.delivery-total span { color: var(--success-color); }
+
+/* Кнопки действий */
+.btn-chat, .btn-favorite, .btn-reviews, .btn-edit {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: opacity 0.2s;
+    color: white;
+}
+
+.btn-chat { background: var(--primary-color); }
+.btn-favorite { background: var(--secondary-color); }
+.btn-reviews { background: var(--primary-color); }
+.btn-edit { background: var(--secondary-color); }
+
+.btn-chat:hover, .btn-favorite:hover, .btn-reviews:hover, .btn-edit:hover { opacity: 0.85; }
+
+/* Бронирование */
+.reserve-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.payment-select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn-buy {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-buy:hover { background: var(--primary-hover); }
+
+.reserve-form .btn-buy {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+.deal-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* Статусы */
+.status-reserved {
+    text-align: center;
+    padding: 14px;
+    background: #FFF3CD;
+    color: #856404;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+    border: 1px dashed #FFEAA7;
+}
+
+.status-sold {
+    text-align: center;
+    padding: 14px;
+    background: #D4EDDA;
+    color: #155724;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+    border: 1px dashed #C3E6CB;
+}
+
+/* Блокировка модератором */
+.status-blocked {
+    text-align: center;
+    padding: 14px;
+    background: #F8D7DA;
+    color: #721C24;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+    border: 1px dashed #F5C6CB;
+}

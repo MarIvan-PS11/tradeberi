@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}Мои сделки — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/deals.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Мои сделки</h1>
+
+{# Активные покупки #}
+<h2 class="section-title">Я покупаю</h2>
+{% if buying_active %}
+    <div class="deals-list">
+        {% for deal in buying_active %}
+            <div class="deal-card">
+                <div class="deal-info">
+                    <h3>{{ deal.advertisement.title }}</h3>
+                    <p class="deal-price">{{ "%.2f"|format(deal.advertisement.price) }} ₽</p>
+                    <p class="deal-seller">Продавец: {{ deal.advertisement.seller.username }}</p>
+                    <p class="deal-date">{{ deal.transaction_date.strftime('%d.%m.%Y %H:%M') }}</p>
+                    <p class="deal-payment">Оплата: {{ deal.payment_method }}</p>
+                </div>
+                <div class="deal-status {{ status_classes[deal.delivery_status] }}">{{ deal.delivery_status }}</div>
+                <div class="deal-actions">
+                    {% if deal.delivery_status == 'Оформлено' %}
+                        <form method="POST" action="{{ url_for('deals.update_deal_status', transaction_id=deal.id_transaction) }}">
+                            <input type="hidden" name="status" value="Отменено">
+                            <button type="submit" class="btn-deal btn-cancel">Отменить</button>
+                        </form>
+                    {% elif deal.delivery_status == 'В пути' %}
+                        <form method="POST" action="{{ url_for('deals.update_deal_status', transaction_id=deal.id_transaction) }}">
+                            <input type="hidden" name="status" value="Доставлено">
+                            <button type="submit" class="btn-deal btn-confirm">Подтвердить</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('deals.update_deal_status', transaction_id=deal.id_transaction) }}">
+                            <input type="hidden" name="status" value="Отменено">
+                            <button type="submit" class="btn-deal btn-cancel">Отменить</button>
+                        </form>
+                    {% endif %}
+                    <a href="{{ url_for('chat.chat', seller_id=deal.advertisement.seller.id_user, ad_id=deal.advertisement.id_advertisement) }}" class="btn-deal btn-chat">Чат</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="empty-results">Нет активных покупок.</p>
+{% endif %}
+
+{# Активные продажи #}
+<h2 class="section-title deals-heading">Я продаю</h2>
+{% if selling_active %}
+    <div class="deals-list">
+        {% for deal in selling_active %}
+            <div class="deal-card">
+                <div class="deal-info">
+                    <h3>{{ deal.advertisement.title }}</h3>
+                    <p class="deal-price">{{ "%.2f"|format(deal.advertisement.price) }} ₽</p>
+                    <p class="deal-seller">Покупатель: {{ deal.buyer.username }}</p>
+                    <p class="deal-date">{{ deal.transaction_date.strftime('%d.%m.%Y %H:%M') }}</p>
+                    <p class="deal-payment">Оплата: {{ deal.payment_method }}</p>
+                </div>
+                <div class="deal-status {{ status_classes[deal.delivery_status] }}">{{ deal.delivery_status }}</div>
+                <div class="deal-actions">
+                    {% if deal.delivery_status == 'Оформлено' %}
+                        <form method="POST" action="{{ url_for('deals.update_deal_status', transaction_id=deal.id_transaction) }}">
+                            <input type="hidden" name="status" value="В пути">
+                            <button type="submit" class="btn-deal btn-progress">Встреча</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('deals.update_deal_status', transaction_id=deal.id_transaction) }}">
+                            <input type="hidden" name="status" value="Отменено">
+                            <button type="submit" class="btn-deal btn-cancel">Отменить</button>
+                        </form>
+                    {% elif deal.delivery_status == 'В пути' %}
+                        <form method="POST" action="{{ url_for('deals.update_deal_status', transaction_id=deal.id_transaction) }}">
+                            <input type="hidden" name="status" value="Отменено">
+                            <button type="submit" class="btn-deal btn-cancel">Отменить</button>
+                        </form>
+                    {% endif %}
+                    <a href="{{ url_for('chat.chat', seller_id=deal.buyer.id_user, ad_id=deal.advertisement.id_advertisement) }}" class="btn-deal btn-chat">Чат</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="empty-results">Нет активных продаж.</p>
+{% endif %}
+
+{# Архив #}
+{% if buying_archive or selling_archive %}
+    <h2 class="section-title deals-heading">Архив</h2>
+    <div class="deals-list deals-archive">
+        {% for deal in buying_archive %}
+            <div class="deal-card">
+                <div class="deal-info">
+                    <h3>{{ deal.advertisement.title }}</h3>
+                    <p class="deal-price">{{ "%.2f"|format(deal.advertisement.price) }} ₽</p>
+                    <p class="deal-seller">Покупка · {{ deal.advertisement.seller.username }}</p>
+                    <p class="deal-date">{{ deal.transaction_date.strftime('%d.%m.%Y %H:%M') }}</p>
+                </div>
+                <div class="deal-status {{ status_classes[deal.delivery_status] }}">{{ deal.delivery_status }}</div>
+                <div class="deal-actions">
+                    <a href="{{ url_for('ads.ad_detail', ad_id=deal.advertisement.id_advertisement) }}" class="btn-deal btn-chat">Открыть</a>
+                </div>
+            </div>
+        {% endfor %}
+        {% for deal in selling_archive %}
+            <div class="deal-card">
+                <div class="deal-info">
+                    <h3>{{ deal.advertisement.title }}</h3>
+                    <p class="deal-price">{{ "%.2f"|format(deal.advertisement.price) }} ₽</p>
+                    <p class="deal-seller">Продажа · {{ deal.buyer.username }}</p>
+                    <p class="deal-date">{{ deal.transaction_date.strftime('%d.%m.%Y %H:%M') }}</p>
+                </div>
+                <div class="deal-status {{ status_classes[deal.delivery_status] }}">{{ deal.delivery_status }}</div>
+                <div class="deal-actions">
+                    <a href="{{ url_for('ads.ad_detail', ad_id=deal.advertisement.id_advertisement) }}" class="btn-deal btn-chat">Открыть</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+/* Уведомления */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background: #E8F5E9;
+    color: #1B5E20;
+    border-color: var(--success-color);
+}
+
+.alert-error {
+    background: #FFEBEE;
+    color: #B71C1C;
+    border-color: var(--error-color);
+}
+
+/* Тёмная тема */
+.dark-theme .alert-success { background: #1B3A1F; color: #A5D6A7; }
+.dark-theme .alert-error { background: #3A1B1B; color: #EF9A9A; }

@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block title %}{{ ad.title }} — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/carousel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/lightbox.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/ad-detail.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('main.index') }}" class="back-link">Назад к объявлениям</a>
+
+<div class="detail-wrapper">
+    {# Удаление (только автор) #}
+    {% if current_user and current_user.id_user == ad.seller.id_user %}
+        <form method="POST" action="{{ url_for('ads.delete_ad', ad_id=ad.id_advertisement) }}"
+              class="delete-form-top"
+              onsubmit="return confirm('Удалить объявление? Это действие нельзя отменить.');">
+            <button type="submit" class="btn-delete-top" title="Удалить объявление">&times;</button>
+        </form>
+    {% endif %}
+
+    <div class="detail-left">
+        {# Карусель фото #}
+        {% if ad.photos.count() > 0 %}
+            <h3 class="section-title">Фотографии ({{ ad.photos.count() }})</h3>
+            <div class="carousel-main" id="carousel-main">
+                {% if ad.photos.count() > 1 %}
+                    <button class="carousel-arrow carousel-prev" onclick="changeMainPhoto(-1)">‹</button>
+                {% endif %}
+                <div class="carousel-main-image">
+                    <img src="{{ url_for('static', filename='uploads/' + ad.photos.first().photo_path.split('/')[-1]) }}"
+                         alt="{{ ad.title }}" id="main-photo" onclick="openLightbox(this)">
+                </div>
+                {% if ad.photos.count() > 1 %}
+                    <button class="carousel-arrow carousel-next" onclick="changeMainPhoto(1)">›</button>
+                {% endif %}
+            </div>
+            <div class="carousel-thumbnails">
+                {% for photo in ad.photos.all() %}
+                    <img src="{{ url_for('static', filename='uploads/' + photo.photo_path.split('/')[-1]) }}"
+                         alt="" class="thumbnail {% if loop.first %}active{% endif %}"
+                         data-index="{{ loop.index0 }}">
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {# Карта #}
+        <h3 class="section-title {% if ad.photos.count() == 0 %}no-photos-top{% endif %}">Местоположение продавца</h3>
+        <div class="map-box">
+            <iframe src="{{ map_url }}" width="100%" height="100%" frameborder="0" allowfullscreen="true"></iframe>
+        </div>
+        <a href="{{ url_for('ads.ad_map', ad_id=ad.id_advertisement) }}" target="_blank" class="map-link">
+            Открыть карту на весь экран
+        </a>
+    </div>
+
+    <div class="detail-right">
+        <h1 class="ad-title">{{ ad.title }}</h1>
+        <p class="ad-price">{{ "%.2f"|format(ad.price) }} ₽</p>
+
+        {# Описание #}
+        <div class="description-box">
+            <h4>Описание</h4>
+            <div class="description-content" id="description-content">
+                <p>{{ ad.description }}</p>
+            </div>
+            <button type="button" class="btn-toggle-description" id="btn-toggle-desc">Показать полностью</button>
+        </div>
+
+        {# Продавец #}
+        <div class="seller-info">
+            <p><b>Продавец:</b> {{ ad.seller.username }} (рейтинг {{ ad.seller.rating }})</p>
+            <p><b>Телефон:</b> {{ ad.seller.phone }}</p>
+            <p><b>Категория:</b> {{ ad.category.category_name }}</p>
+            <p><b>Опубликовано:</b> {{ ad.publication_date.strftime('%d.%m.%Y %H:%M') }}</p>
+        </div>
+
+        <div class="address-hint">
+            <b>Город:</b> {{ ad.seller.city }}<br>
+            <i>Точный адрес уточняйте у продавца в чате</i>
+        </div>
+
+        {# Доставка #}
+        <div class="delivery-box">
+            <h4>Стоимость доставки</h4>
+            <p>По городу {{ ad.seller.city }}: <b>{{ delivery_city }} ₽</b> (бесплатно)</p>
+            <p>По области: <b>{{ delivery_region }} ₽</b></p>
+            <p>По России: <b>{{ delivery_russia }} ₽</b></p>
+            <hr class="delivery-divider">
+            <p class="delivery-total">
+                Итого с доставкой по городу:
+                <span>{{ "%.2f"|format(total_with_city) }} ₽</span>
+            </p>
+        </div>
+
+        {# Заблокировано администратором #}
+        {% if ad.status == 4 %}
+            <div class="status-blocked">Объявление заблокировано администратором</div>
+        {% endif %}
+
+        {# Режим модератора #}
+        {% if current_user and current_user.is_admin %}
+            <div class="address-hint">
+                <b>Режим администратора</b><br>
+                <i>Сделки, переписка и избранное недоступны. Управление записями — в панели администратора.</i>
+            </div>
+
+        {# Блок покупателя #}
+        {% elif current_user and current_user.id_user != ad.seller.id_user %}
+            {% if ad.status == 1 %}
+                <form method="POST" action="{{ url_for('deals.reserve_ad', ad_id=ad.id_advertisement) }}" class="reserve-form">
+                    <select name="payment_method" class="payment-select">
+                        {% for method in payment_methods %}
+                            <option value="{{ method }}">{{ method }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn-buy">Забронировать</button>
+                </form>
+                <p class="deal-hint">После бронирования свяжитесь с продавцом для встречи</p>
+            {% elif ad.status == 3 %}
+                <div class="status-reserved">Объявление забронировано другим покупателем</div>
+            {% elif ad.status == 2 %}
+                <div class="status-sold">Объявление продано</div>
+            {% endif %}
+            <a href="{{ url_for('chat.chat', seller_id=ad.seller.id_user, ad_id=ad.id_advertisement) }}" class="btn-chat">Написать продавцу</a>
+            <a href="{{ url_for('favorites.toggle_favorite', ad_id=ad.id_advertisement) }}" class="btn-favorite">В избранное</a>
+
+        {# Блок автора #}
+        {% elif current_user and current_user.id_user == ad.seller.id_user %}
+            {% if ad.status == 3 %}
+                <div class="status-reserved">Ваше объявление забронировано покупателем</div>
+            {% elif ad.status == 2 %}
+                <div class="status-sold">Объявление продано</div>
+            {% endif %}
+            <a href="{{ url_for('ads.edit_ad', ad_id=ad.id_advertisement) }}" class="btn-edit">Редактировать</a>
+        {% endif %}
+
+        {% if not current_user or not current_user.is_admin %}
+            <a href="{{ url_for('reviews.reviews', ad_id=ad.id_advertisement) }}" class="btn-reviews">Отзывы ({{ ad.reviews.count() }})</a>
+        {% endif %}
+    </div>
+</div>
+
+{% include 'components/lightbox.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/carousel.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lightbox.js') }}"></script>
+<script src="{{ url_for('static', filename='js/description.js') }}"></script>
+{% endblock %}

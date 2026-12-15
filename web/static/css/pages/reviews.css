@@ -1,0 +1,43 @@
+/* Форма отзыва */
+.review-form { margin-bottom: 30px; }
+
+/* Список отзывов */
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.review-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.review-score {
+    color: #FFA500;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.review-text {
+    color: var(--text-color);
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.review-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}

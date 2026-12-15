@@ -1,0 +1,7 @@
+{# Модальное окно просмотра фото #}
+<div id="lightbox" class="lightbox">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <button class="lightbox-arrow lightbox-prev" onclick="event.stopPropagation(); changeLightboxPhoto(-1)">‹</button>
+    <img class="lightbox-content" id="lightbox-img" onclick="event.stopPropagation()">
+    <button class="lightbox-arrow lightbox-next" onclick="event.stopPropagation(); changeLightboxPhoto(1)">›</button>
+</div>

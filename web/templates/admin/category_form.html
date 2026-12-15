@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Категория — Админ{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/forms.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('admin.table', key='categories') }}" class="back-link">К категориям</a>
+<h1>{% if category %}Редактирование категории{% else %}Новая категория{% endif %}</h1>
+
+<form method="POST" class="form-card">
+    <div class="form-group">
+        <label>Название:</label>
+        <input type="text" name="category_name" value="{{ category.category_name if category else '' }}" required>
+    </div>
+    <div class="form-group">
+        <label>Описание:</label>
+        <textarea name="description">{{ category.description if category else '' }}</textarea>
+    </div>
+    <div class="form-group">
+        <label>Родительская категория:</label>
+        <select name="id_parent_category">
+            <option value="">Нет (корневая)</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id_category }}"
+                    {% if category and category.id_parent_category == cat.id_category %}selected{% endif %}>
+                    {{ cat.category_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn-submit">Сохранить</button>
+</form>
+{% endblock %}

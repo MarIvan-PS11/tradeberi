@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Переписка — Админ{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('admin.chats') }}" class="back-link">К перепискам</a>
+<h1>Переписка по объявлению</h1>
+
+<div class="address-hint">
+    <b>{{ ad.title }}</b><br>
+    <i>Участники: {{ user_a.username }} и {{ user_b.username }}. Режим модерации: только чтение и удаление.</i>
+</div>
+
+<form method="POST"
+      action="{{ url_for('admin.chat_delete', ad_id=ad.id_advertisement, user_a=user_a.id_user, user_b=user_b.id_user) }}"
+      onsubmit="return confirm('Удалить всю переписку?');">
+    <button type="submit" class="btn-admin btn-danger">Удалить переписку</button>
+</form>
+
+<div class="mod-chat">
+    {% for msg in messages %}
+        <div class="mod-msg">
+            <div class="mod-msg-body">
+                <div class="mod-msg-head">
+                    {{ msg.sender.username }} · {{ msg.sent_date.strftime('%d.%m.%Y %H:%M') }}
+                </div>
+                <div class="mod-msg-text">{{ msg.message_text }}</div>
+            </div>
+            <form method="POST" action="{{ url_for('admin.message_delete', message_id=msg.id_message) }}"
+                  onsubmit="return confirm('Удалить сообщение?');">
+                <button type="submit" class="btn-admin btn-danger">Удалить</button>
+            </form>
+        </div>
+    {% else %}
+        <p class="empty-results">Сообщений в этой переписке нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}

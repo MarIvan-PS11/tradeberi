@@ -1,0 +1,46 @@
+/* Карточка избранного */
+.favorite-card {
+    position: relative;
+}
+
+/* Ссылка растягивается на всю ширину карточки */
+.favorite-card .ad-link {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Кнопка удаления */
+.btn-remove-favorite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--error-color);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 10;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-remove-favorite:hover {
+    background: #a02020;
+    transform: scale(1.1);
+}
+
+/* Дата добавления */
+.favorite-card .ad-info {
+    padding: 12px 20px;
+}
+
+.favorite-date {
+    margin-bottom: 0;
+}

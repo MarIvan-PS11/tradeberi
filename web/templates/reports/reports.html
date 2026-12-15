@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Аналитика — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/reports.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Аналитические отчеты платформы</h1>
+
+<div class="report-card">
+    <h2 class="report-title">Статистика по категориям</h2>
+    <table class="report-table">
+        <thead>
+            <tr><th>Категория</th><th>Количество объявлений</th><th>Средняя цена</th></tr>
+        </thead>
+        <tbody>
+            {% for stat in stats %}
+                <tr>
+                    <td><b>{{ stat.category_name }}</b></td>
+                    <td>{{ stat.ads_count }} шт.</td>
+                    <td class="price-cell">{{ "%.2f"|format(stat.avg_price) if stat.avg_price else "—" }} ₽</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3" class="empty-cell">Нет данных для отображения</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="report-note">
+        * Данные сформированы агрегатным запросом (COUNT, AVG) с фильтрацией по статусу «Активно».
+    </p>
+</div>
+
+<div class="report-card">
+    <h2 class="report-title">Топ-5 продавцов по рейтингу</h2>
+    <table class="report-table">
+        <thead>
+            <tr><th>Продавец</th><th>Город</th><th>Рейтинг</th><th>Отзывов</th></tr>
+        </thead>
+        <tbody>
+            {% for s in top_sellers %}
+                <tr>
+                    <td><b>{{ s.username }}</b></td>
+                    <td>{{ s.city }}</td>
+                    <td class="price-cell">{{ s.rating }}</td>
+                    <td>{{ s.reviews_count }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="empty-cell">Нет продавцов с отзывами</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="report-note">
+        * Запрос выполнен через параметризованный SQL: значение :min_reviews передаётся отдельно от текста запроса.
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Чат с {{ seller.username }} — ТрейдБери{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('ads.ad_detail', ad_id=ad.id_advertisement) }}" class="back-link">
+    К объявлению "{{ ad.title }}"
+</a>
+
+{# Данные для chat.js #}
+<div id="chat-data" hidden
+     data-seller-id="{{ seller.id_user }}"
+     data-ad-id="{{ ad.id_advertisement }}"></div>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <div>
+            <h3>Переписка с {{ seller.username }}</h3>
+            <p>По объявлению: {{ ad.title }}</p>
+        </div>
+        <button id="delete-chat-btn" class="btn-delete-chat">Удалить чат</button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+        {% for msg in messages %}
+            <div class="message-row {% if msg.id_sender == current_user.id_user %}message-own{% else %}message-other{% endif %}"
+                 data-msg-id="{{ msg.id_message }}">
+                <div class="message-bubble">
+                    {{ msg.message_text }}
+                    {% if msg.id_sender == current_user.id_user %}
+                        <button class="btn-delete-msg" data-msg-id="{{ msg.id_message }}" title="Удалить">&times;</button>
+                    {% endif %}
+                </div>
+                <span class="message-time">{{ msg.sent_date.strftime('%H:%M') }}</span>
+            </div>
+        {% else %}
+            <p class="chat-empty">История сообщений пуста. Напишите первое сообщение!</p>
+        {% endfor %}
+    </div>
+
+    <form class="chat-form" id="chat-form">
+        <input type="text" id="message-input" name="message_text" required placeholder="Введите сообщение...">
+        <button type="submit">Отправить</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

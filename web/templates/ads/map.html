@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Карта — {{ ad.title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/map.css') }}">
+{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('ads.ad_detail', ad_id=ad.id_advertisement) }}" class="back-link">Вернуться к объявлению</a>
+<h1>Местоположение: {{ ad.seller.city }}</h1>
+<p class="map-subtitle">Объявление: <b>{{ ad.title }}</b> | Продавец: <b>{{ ad.seller.username }}</b></p>
+<div class="map-card">
+    <iframe src="{{ map_url }}" width="100%" height="600" frameborder="0" allowfullscreen="true"></iframe>
+</div>
+{% endblock %}
