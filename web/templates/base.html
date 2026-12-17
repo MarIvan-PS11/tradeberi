@@ -21,9 +21,9 @@
             {% if not current_user or not current_user.is_admin %}
                 <li><a href="{{ url_for('ads.add_ad') }}">Подать объявление</a></li>
             {% endif %}
-            <li><a href="{{ url_for('reports.reports') }}">Аналитика</a></li>
             {% if current_user %}
                 {% if current_user.is_admin %}
+                    <li><a href="{{ url_for('reports.reports') }}">Аналитика</a></li>
                     <li><a href="{{ url_for('admin.dashboard') }}">Админ</a></li>
                 {% else %}
                     <li><a href="{{ url_for('chat.my_chats') }}">Сообщения</a></li>

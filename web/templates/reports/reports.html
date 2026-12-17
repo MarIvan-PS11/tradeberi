@@ -6,7 +6,8 @@
 {% endblock %}
 
 {% block content %}
-<h1>Аналитические отчеты платформы</h1>
+<h1>Аналитика площадки</h1>
+<p class="report-note">Раздел доступен только администратору.</p>
 
 <div class="report-card">
     <h2 class="report-title">Статистика по категориям</h2>
@@ -26,9 +27,7 @@
             {% endfor %}
         </tbody>
     </table>
-    <p class="report-note">
-        * Данные сформированы агрегатным запросом (COUNT, AVG) с фильтрацией по статусу «Активно».
-    </p>
+    <p class="report-note">Агрегатный запрос COUNT/AVG с фильтром по статусу «Активно».</p>
 </div>
 
 <div class="report-card">
@@ -50,8 +49,19 @@
             {% endfor %}
         </tbody>
     </table>
-    <p class="report-note">
-        * Запрос выполнен через параметризованный SQL: значение :min_reviews передаётся отдельно от текста запроса.
-    </p>
+    <p class="report-note">Параметризованный SQL: значение :min_reviews передаётся отдельно от текста запроса.</p>
+</div>
+
+<div class="report-card">
+    <h2 class="report-title">Воронка сделки</h2>
+    <table class="report-table">
+        <thead><tr><th>Этап</th><th>Количество</th></tr></thead>
+        <tbody>
+            {% for label, value in funnel %}
+                <tr><td>{{ label }}</td><td>{{ value }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="report-note">От активных публикаций до завершённых доставок.</p>
 </div>
 {% endblock %}
